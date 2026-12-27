@@ -50,3 +50,15 @@ document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.o
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
+
+// Total experience: 7 months at Veloce, plus full months since July 2024. Keeps itself up to date.
+{
+  const now = new Date();
+  const earlier = 7;
+  const current = Math.max(29, (now.getFullYear() - 2024) * 12 + now.getMonth() - 6);
+  const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const spell = (m) => [Math.floor(m / 12) && count(Math.floor(m / 12), 'year'), m % 12 && count(m % 12, 'month')].filter(Boolean).join(' ');
+  document.querySelectorAll('[data-current]').forEach((el) => { el.textContent = spell(current); });
+  document.querySelectorAll('[data-years]').forEach((el) => { el.textContent = count(Math.floor((earlier + current) / 12), 'year'); });
+  document.querySelector('.month-dots').innerHTML = '<i class="soft"></i>'.repeat(earlier) + '<i></i>'.repeat(current);
+}

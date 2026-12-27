@@ -54,11 +54,11 @@ window.introDone = new Promise((done) => {
     g.drawImage(art, 0, 0, w, h);
     let px;
     try { px = g.getImageData(0, 0, w, h).data; } catch { return; }
-    // land exactly on the page's own portrait, or mid-screen if that is out of view
+    // land exactly on the page's own portrait, or beside the text if that is out of view
     let r = document.querySelector('.compare').getBoundingClientRect();
-    if (r.top + r.height * 0.6 > H) {
+    if (r.top < 0 || r.top + r.height * 0.6 > H) {
       const width = Math.min(W * 0.9, H * 0.55);
-      r = { left: (W - width) / 2, top: H - width * h / w, width };
+      r = { left: W > 960 ? W * 0.95 - width : (W - width) / 2, top: H - width * h / w, width };
     }
     const k = r.width / w;
     for (let row = 0, y = 6.5; y < h; row++, y += 13 * 0.866) {
@@ -107,7 +107,7 @@ window.introDone = new Promise((done) => {
   timers.push(setTimeout(() => {
     revealAt = performance.now();
     box.classList.add('reveal');
-    log.innerHTML = '<p class="big">Scan complete. Meet Abhishek.</p><p>Data scientist and full-stack developer.</p>';
+    log.innerHTML = '<p>Scan complete.</p><p class="big">Meet<br>Abhishek Joshi.</p><p>Data scientist and full-stack developer.</p>';
   }, REVEAL));
   timers.push(setTimeout(finish, END));
 

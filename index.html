@@ -25,12 +25,13 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
-  // Play the opening once per visit; never on direct links to a section, or when reduced motion is on
+  // Play the opening on every visit and every reload. Skip it when someone arrives on a
+  // direct link to a section, comes back with the Back button, or has reduced motion on.
   try {
-    const replay = new URLSearchParams(location.search).has('intro');
+    const how = performance.getEntriesByType('navigation')[0]?.type;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (replay || (!calm && !location.hash && !sessionStorage.getItem('intro'))) root.classList.add('intro');
-    sessionStorage.setItem('intro', 'seen');
+    const play = how === 'reload' || (how !== 'back_forward' && !location.hash);
+    if (new URLSearchParams(location.search).has('intro') || (play && !calm)) root.classList.add('intro');
   } catch {}
 })();
 </script>
@@ -52,12 +53,17 @@
   <section class="hero" aria-labelledby="intro">
     <div class="wrap">
       <div class="hero-copy">
-        <h1 id="intro">I build the model, and the app around it.</h1>
-        <p class="lead">I’m Abhishek Joshi, a data scientist and full-stack developer. I have an MS in Data Science from UT Arlington, and I build web apps at Software Research Associates.</p>
+        <h1 id="intro">Abhishek <br>Joshi</h1>
+        <p class="claim">I build the model, and the app around it.</p>
+        <p class="lead">I’m a data scientist and full-stack developer with <strong><span data-years>3 years</span> of experience</strong>. I have an MS in Data Science from UT Arlington, and I build web apps at Software Research Associates.</p>
         <div class="actions">
           <a class="button" href="mailto:joshiabhishekshrinivas@gmail.com">Email me</a>
           <a class="link" href="assets/Abhishek_Joshi_Resume.pdf" download>Download my resume (PDF)</a>
         </div>
+        <ul class="phones">
+          <li>India: <a class="link" href="tel:+917038678362">+91 7038 678 362</a></li>
+          <li>USA: <a class="link" href="tel:+16823774746">+1 682 377 4746</a></li>
+        </ul>
       </div>
       <div class="compare">
         <img class="dots" src="assets/portrait-dots.webp" width="2134" height="1900" alt="">
@@ -74,25 +80,37 @@
 
   <section class="section" id="experience" aria-labelledby="experience-title">
     <div class="wrap">
-      <h2 id="experience-title">Experience</h2>
-      <div class="job-head">
+      <div class="total">
         <div>
-          <h3>Developer, Software Research Associates</h3>
-          <p>July 2024 to present</p>
+          <h2 id="experience-title">Experience</h2>
+          <p class="years" data-years>3 years</p>
+          <p class="lead">of professional experience, building data and web software.</p>
         </div>
-        <p class="summary">I work on every layer a request passes through, from the screen to the servers.</p>
+        <div class="months">
+          <div class="month-dots" aria-hidden="true"><i class="soft"></i><i class="soft"></i><i class="soft"></i><i class="soft"></i><i class="soft"></i><i class="soft"></i><i class="soft"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ul class="key">
+            <li><span class="k"></span><span>Software Research Associates, <span data-current>2 years 5 months</span></span></li>
+            <li><span class="k soft"></span>Veloce Techinsights, 7 months</li>
+          </ul>
+          <p class="period">Each dot is one month. A full row is a year.</p>
+        </div>
       </div>
-      <ol class="path">
+      <ol class="timeline">
+        <li class="stop now">
+          <p class="when"><b>July 2024 to present</b><span data-current>2 years 5 months</span></p>
+          <div class="what">
+            <h3>Developer, Software Research Associates</h3>
+            <p class="summary">I work on every layer a request passes through, from the screen to the servers.</p>
+      <ul class="layers">
         <li><h4>React front end</h4><p>Responsive web apps that raised user engagement by 20%.</p></li>
         <li><h4>Sign-in</h4><p>JWT and OAuth2 authentication and access control for more than 1,000 users.</p></li>
         <li><h4>Node.js APIs</h4><p>REST APIs that connect Twilio SMS and MMS, EspoCRM and MLSGrid listings.</p></li>
         <li><h4>MySQL</h4><p>Schema design, indexing and tuning for the slow, complex queries.</p></li>
         <li><h4>AWS</h4><p>Deployment and upkeep, with GitHub Actions running the tests and releases.</p></li>
-      </ol>
-
+      </ul>
       <div class="product">
         <div>
-          <h3>OutboundBlue</h3>
+          <h4>OutboundBlue</h4>
           <p>One of the products I’ve worked on: a CRM for small and medium-sized businesses, with SMS and iMessage outreach built in.</p>
           <a class="link" href="https://crm.outboundblue.ai" target="_blank" rel="noopener">Visit OutboundBlue<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
@@ -101,19 +119,28 @@
           <img src="assets/outboundblue-opportunities.webp" width="1188" height="558" loading="lazy" alt="OutboundBlue Opportunities page, with pipeline value, win rate and a deals table">
         </div>
       </div>
-
-      <div class="earlier">
-        <div>
-          <h3>Associate Developer, Veloce Techinsights</h3>
-          <p class="period">December 2021 to June 2022</p>
-        </div>
-        <ul>
+          </div>
+        </li>
+        <li class="stop study">
+          <p class="when"><b>Between roles</b><span>Master’s degree</span></p>
+          <div class="what">
+            <h3>MS in Data Science, UT Arlington</h3>
+            <p class="summary">Many of the <a class="link" href="#projects">projects below</a> come from this time.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="when"><b>December 2021 to June 2022</b><span>7 months</span></p>
+          <div class="what">
+            <h3>Associate Developer, Veloce Techinsights</h3>
+            <ul>
           <li>Built a flood prediction app in Streamlit, using fbprophet to forecast from time-series data.</li>
           <li>Led an IoT project that read live machine data from Mitsubishi and Siemens PLCs over TCP/IP.</li>
           <li>Wrote the machine learning pipelines, from cleaning and features to training and evaluation.</li>
           <li>Proposed dashboards and web apps for monitoring operations.</li>
         </ul>
-      </div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -248,8 +275,11 @@
     <h2 id="contact-title">Hiring for models, apps or both?</h2>
     <p class="lead">I’m based in India and ready to relocate.</p>
     <a class="mail" href="mailto:joshiabhishekshrinivas@gmail.com">joshiabhishekshrinivas<wbr>@gmail.com</a>
+    <ul class="phones">
+      <li>India: <a class="link" href="tel:+917038678362">+91 7038 678 362</a></li>
+      <li>USA: <a class="link" href="tel:+16823774746">+1 682 377 4746</a></li>
+    </ul>
     <ul>
-      <li><a class="link" href="tel:+917038678362">+91 7038 678 362</a></li>
       <li><a class="link" href="https://www.linkedin.com/in/abhishek-joshi-73b052326/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a class="link" href="https://github.com/AbhishekJoshi2000" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a class="link" href="assets/Abhishek_Joshi_Resume.pdf" download>Resume (PDF)</a></li>
