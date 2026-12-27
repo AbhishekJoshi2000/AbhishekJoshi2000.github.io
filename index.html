@@ -21,7 +21,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700..900&family=Red+Hat+Text:wght@400..600&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  // Play the opening once per visit; never on direct links to a section, or when reduced motion is on
+  try {
+    const replay = new URLSearchParams(location.search).has('intro');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (replay || (!calm && !location.hash && !sessionStorage.getItem('intro'))) root.classList.add('intro');
+    sessionStorage.setItem('intro', 'seen');
+  } catch {}
+})();
+</script>
+<script src="intro.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body id="top">

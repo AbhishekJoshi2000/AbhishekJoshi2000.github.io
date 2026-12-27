@@ -23,7 +23,7 @@ if (!reduced) {
     setSplit(from + (to - from) * (1 - Math.pow(1 - t, 4)));
     if (t < 1) requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  Promise.resolve(window.introDone).then(() => requestAnimationFrame(step));
 }
 
 // Draw each chart the first time it is seen

@@ -46,6 +46,29 @@ a, button, summary, input { touch-action: manipulation; }
 .link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .link:hover { text-decoration-thickness: 4px; }
 
+/* Opening: covers the page until intro.js takes over, and lets go by itself if it never does */
+html.intro::before { content: ""; position: fixed; inset: 0; z-index: 90; background: var(--suit); animation: let-go 0s 4s forwards; }
+@keyframes let-go { to { visibility: hidden; } }
+html.playing { overflow: hidden; }
+.break-in { position: fixed; inset: 0; z-index: 100; background: var(--suit); color: var(--white); transition: background-color .7s, color .4s, opacity .4s; }
+.break-in canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.break-in .log { position: absolute; left: max(var(--gutter), calc((100vw - 84rem) / 2 + var(--gutter))); top: 50%; translate: 0 -50%; width: min(35rem, calc(100vw - 2 * var(--gutter))); display: grid; gap: .625rem; font-size: var(--lead); }
+.break-in .log p { width: fit-content; padding: .125rem .5rem; margin-left: -.5rem; background: var(--suit); animation: arrive .35s var(--ease); transition: background-color .7s; }
+.break-in .big { margin-bottom: .75rem; font: 900 clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)/1.02 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.break-in .match { font-weight: 600; color: var(--shirt); }
+.break-in .log .guess { display: grid; grid-template-columns: max-content 1fr 3rem; gap: 1rem; align-items: center; width: 100%; }
+.break-in .guess span { min-width: 9.4em; white-space: nowrap; }
+.break-in .guess i { height: .75rem; background: radial-gradient(circle, var(--shirt) 0 .28rem, transparent .31rem) 0 50% / .75rem .75rem repeat-x; clip-path: inset(0 calc(100% - var(--share) * 1%) 0 0); animation: weigh .8s var(--ease) backwards; }
+.break-in .guess b { font-weight: 600; text-align: right; }
+@keyframes weigh { from { clip-path: inset(0 100% 0 0); } }
+.break-in button { position: absolute; right: var(--gutter); bottom: 2rem; min-height: 2.75rem; padding: 0 1.25rem; border: 2px solid currentColor; border-radius: 99px; background: var(--suit); color: inherit; font: 600 1rem var(--font-text); cursor: pointer; transition: background-color .7s; }
+.break-in button:focus-visible { border-radius: 99px; }
+.break-in.reveal { background: var(--shirt); color: var(--suit); }
+.break-in.reveal .log p { background: none; }
+.break-in.reveal button { background: var(--shirt); }
+.break-in.leave { opacity: 0; pointer-events: none; }
+@keyframes arrive { from { opacity: 0; transform: translateY(.5rem); } }
+
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; background: var(--shirt); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); }
@@ -196,6 +219,7 @@ a, button, summary, input { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media (max-width: 60rem) {
+  .break-in .log { top: 6rem; translate: none; }
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding-block: 2.5rem 1.5rem; }
   .job-head, .product, .earlier, .item.wide, .work { grid-template-columns: 1fr; }
