@@ -103,33 +103,67 @@ a, button, summary, input { touch-action: manipulation; }
 .earlier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
 .earlier ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; }
 
-/* Projects */
-.projects { background: var(--tie); color: var(--white); }
-.projects .note { max-width: 38rem; margin-top: 1.25rem; font-size: var(--lead); }
-.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-top: 4rem; align-items: center; }
-.feature p, .project p { margin-top: .875rem; }
-.tools { color: var(--shirt); }
-.plot { display: grid; gap: 1.5rem; }
+/* Projects: each group sets the colours its charts use */
+.group { --bg: var(--white); --fg: var(--suit); --soft-text: var(--muted); --mark: var(--tie); --mark-2: #3f86a9; --on: var(--white); --grid: var(--line); background: var(--bg); color: var(--fg); }
+.g-tie { --bg: var(--tie); --fg: var(--white); --soft-text: var(--shirt); --mark: var(--white); --mark-2: #a9d6ea; --on: var(--tie-deep); --grid: #6673ec; }
+.g-shirt { --bg: var(--shirt); --mark-2: #2f7799; --grid: #a5cbdc; }
+.note { max-width: 38rem; margin-top: 1.25rem; font-size: var(--lead); }
+.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; padding-block: 2rem; border-block: 1px solid var(--grid); }
+.index h3 { font-size: 1.125rem; }
+.index ul { margin-top: .5rem; }
+.index a { display: inline-flex; align-items: center; min-height: 2.25rem; text-decoration-thickness: 1px; }
+.index a:hover { text-decoration-thickness: 3px; }
+.group-title { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+.index + .group-title { margin-top: 5rem; }
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; }
+.item { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 2.5rem; align-items: start; min-width: 0; padding-top: 2.25rem; border-top: 2px solid var(--fg); scroll-margin-top: calc(var(--header) + 1.5rem); }
+.item:first-child { scroll-margin-top: calc(var(--header) + 7.5rem); }
+.item.wide { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.item.wide .figs { display: grid; gap: 3.5rem; }
+.item h4 { margin: 0; font: 900 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.12 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.item-copy p { margin-top: .875rem; max-width: 34rem; }
+.item-copy .finding { font-size: var(--lead); font-weight: 600; line-height: 1.4; }
+.item .tools, .item figcaption { color: var(--soft-text); }
+.fig-title { margin-bottom: 1.25rem; font-weight: 600; }
+.item figcaption { margin-top: .75rem; font-size: .9375rem; line-height: 1.45; }
+.item figure > svg { width: 100%; max-width: 36rem; overflow: visible; }
+
+.item svg text { font: 500 13px var(--font-text); fill: var(--soft-text); }
+.item svg .num { font-weight: 600; fill: var(--fg); }
+.item svg .on { font-weight: 600; fill: var(--on); }
+.item svg .big { font: 800 21px var(--font-display); fill: var(--fg); }
+.item svg .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; }
+.item svg .fill, .item svg .c1, .bar { fill: var(--mark); }
+.item svg .soft, .item svg .c2 { fill: var(--mark-2); }
+.item svg .ring { fill: var(--bg); stroke: var(--mark); stroke-width: 1.5; }
+.item svg .thick { stroke-width: 2; }
+.item svg .rim { stroke: var(--bg); stroke-width: 2; }
+.item svg .line { fill: none; stroke: var(--mark); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }
+.item svg .line.c2 { stroke: var(--mark-2); }
+.item svg .line.dash { stroke-dasharray: 1 6; }
+.item svg .line.over { stroke: var(--fg); stroke-width: 2.5; }
+.item svg .c2.rim { fill: var(--fg); }
+.item svg .grid { stroke: var(--grid); }
+.item svg .edge { stroke: var(--mark-2); stroke-width: 1.5; }
+.item svg .stem { stroke: var(--mark-2); stroke-width: 2.5; stroke-dasharray: 0 6; stroke-linecap: round; }
+.item svg .ico { fill: none; stroke: var(--fg); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.g-white .bar, .g-white svg .bar { fill: var(--shirt-deep); }
+
+.key { display: grid; gap: .25rem; margin-top: 1rem; font-size: .9375rem; }
+.key li { display: flex; align-items: center; gap: .625rem; }
+.key .k { flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--mark); }
+.key .k.ring { background: none; border: 2px solid var(--mark); }
+.key .k.soft { background: var(--mark-2); }
+
+.plot { display: grid; gap: 1.25rem; }
 .plot-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.75rem; gap: 1rem; align-items: center; }
 .plot-row dt { font-weight: 500; line-height: 1.3; }
 .plot-row dd:last-child { margin: 0; font: 800 1.25rem var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
-.plot-row .track { position: relative; height: 1.75rem; margin: 0 .875rem; background: radial-gradient(circle, #8f99f5 1.75px, transparent 2.2px) 0 50% / 12px 12px repeat-x; }
-.track i { position: absolute; top: 0; left: var(--at); width: 1.75rem; height: 1.75rem; margin-left: -.875rem; border-radius: 50%; background: var(--shirt-deep); }
-.mine .track i { background: var(--white); box-shadow: 0 0 0 5px var(--tie), 0 0 0 7px var(--white); }
-.axis { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.75rem; gap: 1rem; font-size: .9375rem; color: var(--shirt); }
-.axis span { grid-column: 2; display: flex; justify-content: space-between; }
-
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 4vw, 4rem); margin-top: 5.5rem; }
-.project { display: flex; flex-direction: column; align-items: flex-start; }
-.project figure { width: 100%; margin-bottom: 1.75rem; }
-.project svg { width: 100%; height: 15rem; }
-.project figcaption { margin-top: .875rem; font-size: .9375rem; line-height: 1.45; color: var(--shirt); min-height: 2.9em; }
-
-.also { margin-top: 5.5rem; }
-.also li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 8.5rem; gap: .25rem 2rem; align-items: baseline; padding-block: 1.125rem; border-top: 1px solid #7d88f0; }
-.also ul { margin-top: 1.25rem; }
-.also strong { font: 700 1.125rem/1.35 var(--font-display); }
-.also .link { min-height: 0; padding-block: .25rem; }
+.plot-row .track { position: relative; height: 1.75rem; margin: 0 .875rem; background: radial-gradient(circle, var(--mark-2) 1.75px, transparent 2.2px) 0 50% / 12px 12px repeat-x; }
+.track i { position: absolute; top: 0; left: var(--at); width: 1.75rem; height: 1.75rem; margin-left: -.875rem; border-radius: 50%; background: var(--mark-2); }
+.mine .track i { background: var(--mark); box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--mark); }
+.axis { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.75rem; gap: 1rem; margin-top: .75rem; font-size: .9375rem; color: var(--soft-text); }
+.axis span { grid-column: 2; display: flex; justify-content: space-between; gap: .5rem; }
 
 /* Skills and education */
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 4vw, 4rem); margin-top: 3rem; }
@@ -164,14 +198,15 @@ a, button, summary, input { touch-action: manipulation; }
 @media (max-width: 60rem) {
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding-block: 2.5rem 1.5rem; }
-  .job-head, .product, .earlier, .feature { grid-template-columns: 1fr; }
+  .job-head, .product, .earlier, .item.wide, .work { grid-template-columns: 1fr; }
+  .index { grid-template-columns: 1fr 1fr; }
+  .work { gap: 4rem; }
+  .item, .item.wide { grid-row: auto; grid-template-rows: none; }
   .path { grid-template-columns: 1fr; gap: 1.75rem; padding: 0 0 0 2.75rem; }
   .path::before { top: .5rem; bottom: 2rem; left: .625rem; right: auto; width: 4px; height: auto; background: radial-gradient(circle, var(--line) 2px, transparent 2.4px) 0 0 / 4px 12px repeat-y; }
   .path li::before { top: 0; left: -2.75rem; }
   .product, .earlier { margin-top: 3.5rem; }
-  .trio, .skills-grid { grid-template-columns: 1fr; }
-  .project figcaption { min-height: 0; }
-  .also li { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 44rem) {
   .nav { display: none; }
@@ -183,6 +218,10 @@ a, button, summary, input { touch-action: manipulation; }
   .earlier ul, .degrees { grid-template-columns: 1fr; }
   .plot-row { grid-template-columns: minmax(0, 1fr) auto; gap: .375rem 1rem; }
   .plot-row .track { grid-column: 1 / -1; grid-row: 2; }
+  .item svg text { font-size: 14.5px; }
+  .item svg .big { font-size: 21px; }
+  .index { grid-template-columns: 1fr; gap: 1.5rem; }
+  .index a { min-height: 2.75rem; }
   .axis { grid-template-columns: 1fr; }
   .axis span { grid-column: 1; }
   .shots img { width: 100%; }
