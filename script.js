@@ -3,7 +3,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Portrait slider
 const compare = document.querySelector('.compare');
 const range = compare.querySelector('input');
-const setSplit = (v) => compare.style.setProperty('--split', v + '%');
+const setSplit = (v) => {
+  compare.style.setProperty('--split', v + '%');
+  compare.classList.toggle('all-dots', v > 82);   // hide the label that would run off the edge
+  compare.classList.toggle('all-photo', v < 18);
+};
 let touched = false;
 range.addEventListener('input', () => { touched = true; setSplit(range.value); });
 
