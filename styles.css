@@ -129,7 +129,7 @@ html.playing { overflow: hidden; }
 .stop.now::after { background: var(--tie); box-shadow: 0 0 0 5px var(--white), 0 0 0 8px var(--tie); }
 .stop.study::after { background: var(--white); border: 3px solid #3f86a9; }
 .when { text-align: right; line-height: 1.4; }
-.when b { display: block; font: 800 1.1875rem/1.3 var(--font-display); }
+.when b { display: block; text-wrap: balance; font: 800 1.1875rem/1.3 var(--font-display); }
 .when span { display: block; margin-top: .25rem; color: var(--muted); }
 .summary { max-width: 34rem; margin-top: .75rem; font-size: var(--lead); }
 .what > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2.5rem; margin-top: 1.75rem; }
